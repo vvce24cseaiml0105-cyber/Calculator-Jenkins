@@ -4,12 +4,12 @@ pipeline {
     
     // Use tools Name configured in Jenkins
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
+        jdk 'JDK25'
+        maven 'Maven-3.10.2'
     }
 
     environment {
-    DOCKER_REPO = 'dradityacr/calculator-jenkins'
+    DOCKER_REPO = 'vvce24cseaiml0105/simple-calculator'
 }
 
 
@@ -45,7 +45,7 @@ pipeline {
     stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis'
-                withSonarQubeEnv('SonarQube-Local') {
+                withSonarQubeEnv(installationName: 'SonarQube-Local', credentialsId: 'sonarqube-token') {
                     bat 'mvn sonar:sonar'
                 }
             }
