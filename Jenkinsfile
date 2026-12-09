@@ -9,7 +9,7 @@ pipeline {
     }
 
     environment {
-    DOCKER_REPO = 'vvce24cseaiml0105/simple-calculator'
+    DOCKER_REPO = 'avikshanb/simple-calculator'
 }
 
 
